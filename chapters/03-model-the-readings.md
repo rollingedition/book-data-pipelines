@@ -12,7 +12,7 @@ So the question is which of a table's rows count. This chapter answers it for ea
 
 ## Give each model one job {#give-each-model-one-job}
 
-A **model**, in dbt, is a transformation, usually one SQL query, kept in its own file, whose result dbt usually stores as a table or a view. Other models can read that result by name, so one long calculation becomes a chain of short queries. dbt reads every model in the project, works out which ones read which, and builds them in that order, so a model never runs before the tables it reads.
+A **model**, in dbt, is a transformation, usually one SQL query, kept in its own file and usually built as a table or a view in the database. Other models can read it by name, so one long calculation becomes a chain of short queries. dbt reads every model in the project, works out which ones read which, and builds them in that order, so a model never runs before the tables it reads.
 
 The load fills the raw tables before dbt runs. A **source table** is a table that a data transformation project reads but doesn't build, because a load or another system fills it. dbt calls such a table a source; this book always says source table, because the source is still NOAA.
 

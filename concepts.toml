@@ -32,14 +32,14 @@ context = "data-pipelines"
 definition = "A run is one execution of a data pipeline or another job, with its own start, end and result. The same job can succeed in one run and fail in the next."
 section = "run-the-same-night-again"
 example = "run-it-twice"
-agrees = [{ book = "data-governance-as-code", definition = "A run is one occurrence of a job, identified by a UUID the client generates, and the spec recommends UUIDv7." }]
+agrees = [{ book = "data-governance-as-code", definition = "A run, in OpenLineage's standard for recording data lineage, is one execution of a job, with its own unique ID. A job that runs every night keeps one name and gets a new run each night." }]
 
 [[concepts]]
 id = "watermark"
 term = "watermark"
 context = "data-pipelines"
 aliases = ["high-water mark"]
-definition = "A watermark, in a batch pipeline, is a marker of the newest point in the input already processed, such as a date. The next run reads only what comes after it, so that input already used isn't read again."
+definition = "A watermark, in a batch pipeline, is a marker of the newest point in the input already processed, such as a date. The next run starts from there, or a little before it to catch late rows, instead of reading all the input again."
 section = "lose-a-late-file"
 example = "skip-a-late-file"
 
@@ -67,7 +67,7 @@ example = "how-late-are-readings"
 id = "backfill"
 term = "backfill"
 context = "data-pipelines"
-definition = "A backfill is the work of running a data pipeline over past dates, in one run or several, to fill in dates it never processed or rebuild results that have to change. A scheduled run processes only what has arrived since the last one."
+definition = "A backfill is the work of running a data pipeline over past dates, in one run or several, to fill in dates it never processed or rebuild results that have to change. Ordinary scheduled runs usually handle only new or recent data."
 section = "take-old-readings-from-the-full-file"
 example = "check-the-backfill"
 
@@ -76,7 +76,7 @@ example = "check-the-backfill"
 id = "batch"
 term = "batch"
 context = "data-pipelines"
-definition = "A batch is a slice of a larger data job, such as one week of a long date range, that is processed as a unit and succeeds or fails as a whole. When one batch fails, only that slice has to run again."
+definition = "A batch is a slice of a larger data job, such as one week of a long date range, that is processed as a unit. If each is saved whole or not at all, and doesn't depend on the others, one that fails can run again alone."
 section = "choose-a-batch-size"
 example = "resume-a-backfill"
 
@@ -172,7 +172,7 @@ id = "model"
 term = "model"
 context = "data-warehousing"
 aliases = ["dbt model"]
-definition = "A model, in dbt, is a transformation, usually one SQL query, kept in its own file, whose result dbt usually stores as a table or a view. Other models can read that result by name, so one long calculation becomes a chain of short queries."
+definition = "A model, in dbt, is a transformation, usually one SQL query, kept in its own file and usually built as a table or a view in the database. Other models can read it by name, so one long calculation becomes a chain of short queries."
 section = "give-each-model-one-job"
 applies_to = ["dbt-oss"]
 example = "run-the-models"
@@ -265,14 +265,14 @@ contrasts-with = ["hard-delete"]
 id = "hard-delete"
 term = "hard delete"
 context = "data-warehousing"
-definition = "A hard delete is the removal of a row from a table outright, with no mark left to say that it was there. Anything that copies the table later can only notice that the row is gone."
+definition = "A hard delete is the removal of a row from a table outright, with no mark left in the table to say that it was there. A copy that reads only new or changed rows misses it; finding it takes a full comparison or the database's own log of changes."
 section = "date-versions-by-the-source"
 
 [[concepts]]
 id = "dbt-snapshot"
 term = "dbt snapshot"
 context = "data-warehousing"
-definition = "A dbt snapshot is a table in which dbt keeps each version of a source table's rows that its runs have seen, with the dates between which that version held. It preserves earlier values that the source itself overwrites."
+definition = "A dbt snapshot is a table in which dbt keeps each version of another table's rows that its runs have seen, with dates for when each version held. It preserves earlier values that the original overwrites. The dates come from a last-updated column or from the runs themselves."
 section = "snapshot-the-dealers-tanks"
 applies_to = ["dbt-oss"]
 example = "snapshot-the-tanks"
@@ -298,7 +298,7 @@ id = "as-of-join"
 term = "as-of join"
 context = "data-warehousing"
 aliases = ["ASOF join"]
-definition = "An as-of join matches each row of one table to the most recent row of another at or before its time, such as each sale to the price in force when it was made. Unlike an equality join, it doesn't need the times to match."
+definition = "An as-of join matches each row of one table to the most recent row of another at or before its time, usually within a shared key, such as each sale of a product to that product's price when it was made. Unlike an equality join, it doesn't need the times to match."
 section = "join-to-the-k-in-force"
 example = "k-factor-in-force"
 
@@ -376,7 +376,7 @@ contrasts-with = ["data-test"]
 id = "model-contract"
 term = "model contract"
 context = "data-quality"
-definition = "A model contract, in dbt, is a declared list of the columns that a model must return, with the type of each. The build stops when the model's query doesn't match it, so a changed column can't reach whatever reads the table."
+definition = "A model contract, in dbt, is a declared list of the columns that a model must return, with the type of each. When it's enforced, the build stops if the query's column names or types don't match. It guards the table's shape, not what its values mean."
 section = "contracts-and-severity"
 applies_to = ["dbt-oss"]
 example = "enforce-a-contract"
@@ -410,7 +410,7 @@ example = "the-night-readings-vanished"
 id = "source-freshness"
 term = "source freshness"
 context = "data-quality"
-definition = "Source freshness is the age of the newest data that a source has sent, measured at the moment of the check. A high age shows that the source is quiet or that a file is missing, but not which of the two."
+definition = "Source freshness is the age of the newest data received from a source, measured at the moment of a check. A high age can mean a quiet source, a missing delivery or a failed load, and doesn't say which."
 section = "notice-when-no-file-comes"
 example = "is-the-source-late"
 
@@ -461,7 +461,7 @@ close-to = ["https://rollingedition.com/concepts/data-warehousing/migration"]
 id = "heating-degree-days"
 term = "heating degree days"
 aliases = ["HDD"]
-definition = "Heating degree days measure how much heating a day's weather calls for: the number of degrees by which the day's mean temperature falls below a base temperature. A day at or above the base counts zero."
+definition = "Heating degree days measure how much heating a day's weather calls for: the number of degrees by which the day's mean temperature falls below a base temperature. A day at or above the base counts zero, and days are added up for a month or a season."
 section = "turn-readings-into-a-list"
 example = "degree-days-by-station"
 context = "heating-fuel"

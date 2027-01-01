@@ -132,7 +132,7 @@ One part isn't built here. [Chapter 9](#decide-what-to-run)'s tick requests ever
 
 The guard needs a file to count. When none comes, nothing runs, and [chapter 9](#decide-what-to-run)'s tick truthfully reports that every file is loaded. [Chapter 2](#check-the-dates-join-up)'s check on the chain of dates is no help either, because it finds a file that's missing between two others and can't see one that's missing at the end.
 
-What does change is the age of what we have. Source freshness is the age of the newest data that a source has sent, measured at the moment of the check. A high age shows that the source is quiet or that a file is missing, but not which of the two. We measure it by the end dates in the file names. *Business Intelligence with Agents*, another Rolling Edition book, measures the same thing by load times.
+What does change is the age of what we have. Source freshness is the age of the newest data received from a source, measured at the moment of a check. A high age can mean a quiet source, a missing delivery or a failed load, and doesn't say which. We measure it by the end dates in the file names. *Business Intelligence with Agents*, another Rolling Edition book, measures the same thing by load times.
 
 dbt has a check of this kind too. Its [page on source freshness](https://raw.githubusercontent.com/dbt-labs/docs.getdbt.com/current/website/docs/docs/build/sources.md) describes one that takes the newest load time, from a column or from the warehouse's own metadata, and compares it with the clock. For a live source that's a good default. It can't answer for a past morning, though, and nothing in this book reads the clock, so our check takes the morning as an argument.
 
