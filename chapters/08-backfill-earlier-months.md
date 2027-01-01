@@ -14,7 +14,7 @@ The pipeline has two sources, and only one of them can supply a summer. A change
 
 NOAA's full file has every reading for these stations from July on, each as it stood when the file was made. It has no history, and for old days that is enough.
 
-A backfill is the work of running a data pipeline over past dates, in one run or several, to fill in dates it never processed or rebuild results that have to change. A scheduled run processes only what has arrived since the last one. Ours takes its dates from two variables, `backfill_from` and `backfill_to`, and both days are included. Each reading in the range is rebuilt: from its change rows when it has any, and from the full file when it has none.
+A backfill is the work of running a data pipeline over past dates, in one run or several, to fill in dates it never processed or rebuild results that have to change. Ordinary scheduled runs usually handle only new or recent data. Ours takes its dates from two variables, `backfill_from` and `backfill_to`, and both days are included. Each reading in the range is rebuilt: from its change rows when it has any, and from the full file when it has none.
 
 Without a backfill, nothing complains. The pipeline has no wrong row and no failed run. Its counts start on 1 October as if the weather did, and the dealer's question goes unasked.
 
@@ -97,7 +97,7 @@ That agreement is also our reason to trust the file for the summer. Where we can
 
 ## Choose the size of a batch {#choose-a-batch-size}
 
-One run over 92 days worked. On a larger table it might stop on day 80, and then all of it would have to run again. A batch is a slice of a larger data job, such as one week of a long date range, that is processed as a unit and succeeds or fails as a whole. When one batch fails, only that slice has to run again. We cut the summer into weeks, which gives {{out:resume-a-backfill:batches in the backfill}} batches, and the last one covers {{out:resume-a-backfill:days in the last batch}} day.
+One run over 92 days worked. On a larger table it might stop on day 80, and then all of it would have to run again. A batch is a slice of a larger data job, such as one week of a long date range, that is processed as a unit. If each is saved whole or not at all, and doesn't depend on the others, one that fails can run again alone. We cut the summer into weeks, which gives {{out:resume-a-backfill:batches in the backfill}} batches, and the last one covers {{out:resume-a-backfill:days in the last batch}} day.
 
 A smaller batch loses less when it fails, and costs more runs. Each batch here is a full nightly run: every model, every test and the dealer's dbt snapshot. `station_days` is a table that every run writes whole, so fourteen batches write it fourteen times. Our full file is loaded once, so a batch doesn't read it from the source again. Yours may: if each run calls a paid service, or scans a table that is billed by the scan, fourteen batches pay fourteen times.
 

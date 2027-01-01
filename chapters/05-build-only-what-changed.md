@@ -14,7 +14,7 @@ The repair is a different question. Don't ask which files are newer; ask which r
 
 An incremental model, in dbt, is a model whose table is kept between builds, so that each build writes only the rows that new input affects. It saves rebuilding a large table, but the table can drift from what a full rebuild would give. You set `materialized='incremental'`, and the first build makes the whole table. On later builds the macro `is_incremental()` is true, unless you ask for a [full refresh](#repair-after-an-edit), and the SQL inside it can narrow what the model reads. [dbt's page on incremental models](https://docs.getdbt.com/docs/build/incremental-models) describes the mechanism and leaves the filter to you.
 
-The filter that most people write first uses a watermark. A watermark, in a [batch](#choose-a-batch-size) pipeline, is a marker of the newest point in the input already processed, such as a date. The next run reads only what comes after it, so that input already used isn't read again. Here the point is a file's end date. The model keeps the end dates of the files it has built from in a small table, `main.applied_files`, and reads only what ends after the newest of them:
+The filter that most people write first uses a watermark. A watermark, in a [batch](#choose-a-batch-size) pipeline, is a marker of the newest point in the input already processed, such as a date. The next run starts from there, or a little before it to catch late rows, instead of reading all the input again. Here the point is a file's end date. The model keeps the end dates of the files it has built from in a small table, `main.applied_files`, and reads only what ends after the newest of them:
 
 ```sql
 {% if is_incremental() %}
