@@ -245,5 +245,5 @@ universal-pathlib==0.3.11
     # via dagster
 urllib3==2.8.1
     # via requests
-watchdog==6.0.0
+watchdog==7.1.1
     # via dagster
