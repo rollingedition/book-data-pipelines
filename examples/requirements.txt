@@ -14,7 +14,7 @@ click==8.5.1
     # via
     #   dagster
     #   dlt
-coloredlogs==14.0
+coloredlogs==15.0.2
     # via dagster
 contourpy==1.4.0
     # via matplotlib
