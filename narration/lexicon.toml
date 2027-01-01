@@ -1,0 +1,18 @@
+# The book's own readings, shared by every chapter (narration/lexicon.toml wins over a chapter's). A chapter's own readings
+# go in its narration/{chapter_id}.toml. Exact, case-sensitive terms; longest first is applied by the reader.
+
+[terms]
+"GHCN-Daily" = "G H C N Daily"
+"GHCN" = "G H C N"
+"NOAA" = "N O A A"
+"dbt" = "D B T"
+"DuckDB" = "Duck D B"
+"dlt" = "D L T"
+"HDD65" = "H D D sixty-five"
+"TMAX" = "T max"
+"TMIN" = "T min"
+"K-factor" = "K factor"
+"SQL" = "sequel"
+".sql" = " dot sequel"
+
+[words]

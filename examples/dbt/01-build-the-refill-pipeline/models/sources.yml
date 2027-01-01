@@ -1,0 +1,9 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: reading_changes
+      - name: load_manifest
+      - name: full_file
+      - name: dealer_tanks

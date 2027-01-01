@@ -1,0 +1,14 @@
+slug = "data-pipelines"
+title = "Data Pipelines"
+# Subtitle (plan section 1; the standards have no subtitle key): Build a nightly pipeline you can rerun, backfill and trust:
+# load each file once, model and test it with dbt and DuckDB, rebuild only what changed, handle records that arrive late,
+# change or vanish, run it on a schedule with Dagster, and check the result against the source.
+summary = "How to build a nightly data pipeline whose tables stay right when a run repeats, fails or gets its data late: loads that can repeat, tested dbt models, incremental builds, history, backfills, scheduling and safe changes, with DuckDB and Dagster on NOAA's daily weather files."
+reader = "A data engineer, analytics engineer or analyst who owns a job that runs every night, writes SQL and Python, has used a warehouse, and may have a dbt project or cron scripts."
+status = "live"
+level = "in-practice"                # foundations | in-practice
+skills = ["data-pipelines", "data-warehousing", "data-quality"]
+line = "main"
+
+[lab]
+kind = "notebook"

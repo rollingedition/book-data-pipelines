@@ -1,0 +1,478 @@
+# Concepts of Data Pipelines: the glossary. Each definition is the book's own sentence, quoted from its section
+# (W-77); each concept is in the broadest context where its term means one thing (W-78); relations are only those the
+# book states (W-80). Shared terms are declared against the released books, see notes/reviews/concepts.md.
+
+context = "data-engineering"                     # the default for a concept below that names none of its own
+
+[[contexts]]
+id = "heating-fuel"
+broader = "data-engineering"
+label = "Heating fuel"
+description = "Where a dealer estimates the fuel a building has burned from the weather, to decide when to deliver."
+
+[[concepts]]
+id = "data-pipeline"
+term = "data pipeline"
+context = "data-pipelines"
+definition = "A data pipeline is a series of automated steps that takes data from a source, reshapes it, and delivers it in a form that someone relies on. It is built to run again and again, as new data arrives."
+section = "build-the-refill-pipeline"
+example = "build-the-refill-list"
+
+[[concepts]]
+id = "data-source"
+term = "data source"
+context = "data-pipelines"
+definition = "A data source is the organization or system that a data pipeline takes its data from. What it sends, when it sends it and how it corrects a mistake are usually outside the pipeline's control."
+section = "rows-in-a-change-file"
+
+[[concepts]]
+id = "run"
+term = "run"
+context = "data-pipelines"
+definition = "A run is one execution of a data pipeline or another job, with its own start, end and result. The same job can succeed in one run and fail in the next."
+section = "run-the-same-night-again"
+example = "run-it-twice"
+agrees = [{ book = "data-governance-as-code", definition = "A run is one occurrence of a job, identified by a UUID the client generates, and the spec recommends UUIDv7." }]
+
+[[concepts]]
+id = "watermark"
+term = "watermark"
+context = "data-pipelines"
+aliases = ["high-water mark"]
+definition = "A watermark, in a batch pipeline, is a marker of the newest point in the input already processed, such as a date. The next run reads only what comes after it, so that input already used isn't read again."
+section = "lose-a-late-file"
+example = "skip-a-late-file"
+
+[concepts.relations]
+prerequisite-of = ["lookback-window"]
+
+[[concepts]]
+id = "lookback-window"
+term = "lookback window"
+context = "data-pipelines"
+aliases = ["lookback"]
+definition = "A lookback window is the stretch of recent input, such as the last few days, that each run of an incremental job reads again to catch data that arrived late."
+section = "lose-a-late-file"
+
+[[concepts]]
+id = "late-arriving-data"
+term = "late-arriving data"
+context = "data-pipelines"
+aliases = ["late data"]
+definition = "Late-arriving data is data that reaches a pipeline after the period it describes has already been processed. Results for that period stay incomplete until they are worked out again."
+section = "measure-how-late"
+example = "how-late-are-readings"
+
+[[concepts]]
+id = "backfill"
+term = "backfill"
+context = "data-pipelines"
+definition = "A backfill is the work of running a data pipeline over past dates, in one run or several, to fill in dates it never processed or rebuild results that have to change. A scheduled run processes only what has arrived since the last one."
+section = "take-old-readings-from-the-full-file"
+example = "check-the-backfill"
+
+
+[[concepts]]
+id = "batch"
+term = "batch"
+context = "data-pipelines"
+definition = "A batch is a slice of a larger data job, such as one week of a long date range, that is processed as a unit and succeeds or fails as a whole. When one batch fails, only that slice has to run again."
+section = "choose-a-batch-size"
+example = "resume-a-backfill"
+
+[[concepts]]
+id = "event-time"
+term = "event time"
+context = "data-pipelines"
+definition = "Event time is the moment when the thing that a row describes happened, as opposed to when the row was recorded or reached the system. Grouping rows by event time puts a late row in the period it belongs to."
+section = "choose-a-batch-size"
+
+[[concepts]]
+id = "orchestrator"
+term = "orchestrator"
+context = "data-pipelines"
+definition = "An orchestrator is a program that starts a pipeline's steps at set times or on events, runs them in the order of their dependencies, and records how each run ended. A plain scheduler such as cron only starts commands."
+section = "what-cron-cannot-answer"
+example = "dbt-inside-dagster"
+
+[concepts.relations]
+implemented-by = [{ to = "dagster", versions = ">=1.13,<2" }]
+
+[[concepts]]
+id = "asset"
+term = "asset"
+context = "data-pipelines"
+definition = "An asset, in data orchestration, is a stored object that a run produces and the orchestrator tracks by name, such as a table, a file or a trained model."
+section = "a-partition-per-change-file"
+example = "dbt-inside-dagster"
+
+[[concepts]]
+id = "partition"
+term = "partition"
+context = "data-pipelines"
+definition = "A partition, in data orchestration, is a slice of an asset, such as one day or one input file, that is run and tracked by itself, so it can be redone without the rest. It is a unit of work, not a layout of files."
+section = "a-partition-per-change-file"
+example = "partitions-loaded-and-missing"
+
+[concepts.relations]
+part-of = ["asset"]
+
+[[concepts]]
+id = "schedule"
+term = "schedule"
+context = "data-pipelines"
+definition = "A schedule is the rule by which an orchestrator starts runs at set times, such as 6 a.m. each day, without a person. In some orchestrators it also works out, at each of those times, which runs are needed, and can start none."
+section = "decide-what-to-run"
+example = "what-runs-tonight"
+
+[[concepts]]
+id = "retry"
+term = "retry"
+context = "data-pipelines"
+aliases = ["retries"]
+definition = "A retry is an automatic new attempt at a step that failed, up to a set number of times. It helps when the cause can pass, such as a dropped connection, and is safe only when repeating the step doesn't change the result."
+section = "retry-a-load-that-failed"
+example = "retry-a-failed-load"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/llm-observability/retry"]
+
+[[concepts]]
+id = "idempotent-load"
+term = "idempotent load"
+context = "data-pipelines"
+aliases = ["idempotent"]
+definition = "An idempotent load is a data load that leaves a table the same whether it runs once or many times on the same input. It can be repeated, by accident or on purpose, without adding or losing rows."
+section = "replace-instead-of-append"
+example = "load-twice"
+
+[concepts.relations]
+prerequisite-of = ["retry"]
+
+[[concepts]]
+id = "full-refresh"
+term = "full refresh"
+context = "data-warehousing"
+definition = "A full refresh, in dbt, is a build that ignores what an incremental model's table holds and makes the table again from all its input. It repairs a table that has drifted from that input, at the cost of the work that incremental builds save."
+section = "repair-after-an-edit"
+example = "refresh-after-a-backfill"
+applies_to = ["dbt-oss"]
+
+
+[[concepts]]
+id = "source-table"
+term = "source table"
+context = "data-warehousing"
+aliases = ["dbt source"]
+definition = "A source table is a table that a data transformation project reads but doesn't build, because a load or another system fills it."
+section = "give-each-model-one-job"
+
+[[concepts]]
+id = "model"
+term = "model"
+context = "data-warehousing"
+aliases = ["dbt model"]
+definition = "A model, in dbt, is a transformation, usually one SQL query, kept in its own file, whose result dbt usually stores as a table or a view. Other models can read that result by name, so one long calculation becomes a chain of short queries."
+section = "give-each-model-one-job"
+applies_to = ["dbt-oss"]
+example = "run-the-models"
+
+[concepts.relations]
+implemented-by = [{ to = "dbt-oss", versions = ">=2.0,<3" }]
+
+[[concepts]]
+id = "staging-model"
+term = "staging model"
+context = "data-warehousing"
+definition = "A staging model, in dbt, is a model that tidies one source table, by steps such as renaming columns and setting types, and leaves joins and sums to the models after it."
+section = "give-each-model-one-job"
+example = "run-the-models"
+
+applies_to = ["dbt-oss"]
+[concepts.relations]
+broader = ["model"]
+
+[[concepts]]
+id = "grain"
+term = "grain"
+context = "data-warehousing"
+definition = "The grain of a table is what one of its rows stands for, such as one order, or one customer on one day. It says which columns together identify a row, so a repeat can be recognized as a fault."
+section = "state-each-grain"
+example = "test-the-grain"
+
+[[concepts]]
+id = "materialization"
+term = "materialization"
+context = "data-warehousing"
+definition = "A materialization, in dbt, is the choice of whether and how a model's result is kept in the database, such as a view or a table. It sets how much of the work is done at each build and how much at each read."
+section = "give-each-model-one-job"
+applies_to = ["dbt-oss"]
+
+[[concepts]]
+id = "dependency-graph"
+term = "dependency graph"
+context = "data-warehousing"
+aliases = ["dbt DAG"]
+definition = "A dependency graph is a map of which parts of a project read the results of which others. From it, a tool can build each part after everything that the part reads, and can find all that a change affects."
+section = "give-each-model-one-job"
+example = "draw-the-dependency-graph"
+
+[[concepts]]
+id = "incremental-model"
+term = "incremental model"
+context = "data-warehousing"
+definition = "An incremental model, in dbt, is a model whose table is kept between builds, so that each build writes only the rows that new input affects. It saves rebuilding a large table, but the table can drift from what a full rebuild would give."
+section = "lose-a-late-file"
+applies_to = ["dbt-oss"]
+example = "incremental-equals-full"
+
+[concepts.relations]
+broader = ["model"]
+prerequisite-of = ["full-refresh"]
+
+[[concepts]]
+id = "merge"
+term = "merge"
+context = "data-warehousing"
+definition = "A merge, in SQL, is a statement that writes new rows into a table by key: it usually updates the rows whose key matches and inserts the new rows whose key doesn't. A merge that does both is also called an upsert."
+section = "choose-merge-or-delete-insert"
+example = "duplicate-keys-in-a-merge"
+
+[concepts.relations]
+contrasts-with = ["delete-insert"]
+close-to = ["https://rollingedition.com/concepts/data-pipelines/merge-statement", "https://rollingedition.com/concepts/data-pipelines/upsert"]
+
+[[concepts]]
+id = "delete-insert"
+term = "delete+insert"
+context = "data-warehousing"
+aliases = ["delete and insert"]
+definition = "Delete+insert is a way to write new rows into a table by key: it deletes every row whose key appears among the new rows, then inserts the new rows. None of a key's old rows is left, however many there were."
+section = "choose-merge-or-delete-insert"
+example = "merge-against-delete-insert"
+
+[[concepts]]
+id = "soft-delete"
+term = "soft delete"
+context = "data-warehousing"
+definition = "A soft delete is a way to delete a record by marking its row as deleted instead of removing it. Queries have to leave the marked rows out, but the table still shows that the record existed and was withdrawn."
+section = "keep-a-deleted-key"
+
+[concepts.relations]
+contrasts-with = ["hard-delete"]
+
+[[concepts]]
+id = "hard-delete"
+term = "hard delete"
+context = "data-warehousing"
+definition = "A hard delete is the removal of a row from a table outright, with no mark left to say that it was there. Anything that copies the table later can only notice that the row is gone."
+section = "date-versions-by-the-source"
+
+[[concepts]]
+id = "dbt-snapshot"
+term = "dbt snapshot"
+context = "data-warehousing"
+definition = "A dbt snapshot is a table in which dbt keeps each version of a source table's rows that its runs have seen, with the dates between which that version held. It preserves earlier values that the source itself overwrites."
+section = "snapshot-the-dealers-tanks"
+applies_to = ["dbt-oss"]
+example = "snapshot-the-tanks"
+
+[[concepts]]
+id = "slowly-changing-dimension"
+term = "slowly changing dimension"
+context = "data-warehousing"
+aliases = ["SCD"]
+definition = "A slowly changing dimension is a table that describes things, such as customers or products, whose attributes change now and then. A change can overwrite the old value, which loses it, or add a dated row, which keeps it."
+section = "snapshot-the-dealers-tanks"
+
+[[concepts]]
+id = "validity-interval"
+term = "validity interval"
+context = "data-warehousing"
+aliases = ["validity period"]
+definition = "A validity interval is the period over which one version of a record held, from the moment it took effect up to, but not including, the moment it was replaced."
+section = "snapshot-the-dealers-tanks"
+
+[[concepts]]
+id = "as-of-join"
+term = "as-of join"
+context = "data-warehousing"
+aliases = ["ASOF join"]
+definition = "An as-of join matches each row of one table to the most recent row of another at or before its time, such as each sale to the price in force when it was made. Unlike an equality join, it doesn't need the times to match."
+section = "join-to-the-k-in-force"
+example = "k-factor-in-force"
+
+[concepts.relations]
+implemented-by = [{ to = "duckdb", versions = ">=2.0,<3" }]
+
+[[concepts]]
+id = "state-comparison"
+term = "state comparison"
+context = "data-warehousing"
+definition = "State comparison, in dbt, is a way to find what an edit changed in a project, by checking each definition, such as a model or a test, against a saved record of an earlier version."
+section = "list-what-an-edit-reaches"
+example = "what-a-change-touches"
+applies_to = ["dbt-oss"]
+
+[[concepts]]
+id = "storage-version"
+term = "storage version"
+context = "data-warehousing"
+definition = "A storage version is the label of a database file's on-disk format, which is separate from the version of the program that wrote it. It sets the oldest release of the database engine that can open the file."
+section = "match-the-driver-to-the-file"
+applies_to = ["duckdb"]
+example = "which-duckdb-runs-dbt"
+
+[[concepts]]
+id = "quality-flag"
+term = "quality flag"
+context = "data-quality"
+definition = "A quality flag is a code stored beside a measured value that says whether the value passed its publisher's checks. It marks a doubtful value without removing it, so each user can decide whether to use it."
+section = "rows-in-a-change-file"
+
+[[concepts]]
+id = "data-test"
+term = "data test"
+context = "data-quality"
+definition = "A data test is a query that looks in a table for rows that break a rule, such as a key that appears twice. It checks only the rows that the table holds, so it says nothing about a case that isn't there."
+section = "know-what-a-data-test-checks"
+example = "tests-that-pass-on-wrong-data"
+
+[[concepts]]
+id = "singular-test"
+term = "singular test"
+context = "data-quality"
+definition = "A singular test, in dbt, is a data test written as a SQL query for one particular rule, such as a total that two tables must share. Unlike a generic test, it takes no parameters, so it can't be applied by name to other tables."
+section = "know-what-a-data-test-checks"
+applies_to = ["dbt-oss"]
+
+[concepts.relations]
+broader = ["data-test"]
+contrasts-with = ["generic-test"]
+
+[[concepts]]
+id = "generic-test"
+term = "generic test"
+context = "data-quality"
+definition = "A generic test, in dbt, is a data test written once as a query with parameters, so that it can be applied by name to many columns or models."
+section = "know-what-a-data-test-checks"
+applies_to = ["dbt-oss"]
+
+[concepts.relations]
+broader = ["data-test"]
+
+[[concepts]]
+id = "unit-test"
+term = "unit test"
+context = "data-quality"
+definition = "A unit test is a check that runs one piece of code, such as a single query, on chosen inputs and compares its output with the output expected. It checks the logic and not the data, so it can cover cases that haven't occurred yet."
+section = "test-the-formula-with-chosen-inputs"
+example = "unit-test-the-formula"
+
+[concepts.relations]
+contrasts-with = ["data-test"]
+
+[[concepts]]
+id = "model-contract"
+term = "model contract"
+context = "data-quality"
+definition = "A model contract, in dbt, is a declared list of the columns that a model must return, with the type of each. The build stops when the model's query doesn't match it, so a changed column can't reach whatever reads the table."
+section = "contracts-and-severity"
+applies_to = ["dbt-oss"]
+example = "enforce-a-contract"
+
+[[concepts]]
+id = "severity"
+term = "severity"
+context = "data-quality"
+definition = "The severity of a data test is the setting that says what a failure does: stop the work that comes next, or only give a warning."
+section = "contracts-and-severity"
+example = "enforce-a-contract"
+
+[[concepts]]
+id = "volume-check"
+term = "volume check"
+context = "data-quality"
+aliases = ["volume test"]
+definition = "A volume check is a check on whether a data load adds or removes an unusual number of rows, often made before the load is accepted. It catches a load far too small or too large, but can't say whether the values are right."
+section = "limit-the-share-deleted"
+example = "hold-a-suspicious-file"
+
+[[concepts]]
+id = "silent-failure"
+term = "silent failure"
+context = "data-quality"
+definition = "A silent failure is a fault that raises no error, so a pipeline's runs look healthy while its result is wrong, incomplete or out of date. It is found by checking the data itself, not the record of runs."
+section = "inside-a-night-that-succeeded"
+example = "the-night-readings-vanished"
+
+[[concepts]]
+id = "source-freshness"
+term = "source freshness"
+context = "data-quality"
+definition = "Source freshness is the age of the newest data that a source has sent, measured at the moment of the check. A high age shows that the source is quiet or that a file is missing, but not which of the two."
+section = "notice-when-no-file-comes"
+example = "is-the-source-late"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-warehousing/freshness"]
+
+[[concepts]]
+id = "reconciliation"
+term = "reconciliation"
+context = "data-quality"
+definition = "Reconciliation is a check that compares a table with its source, by totals or record by record, and reports where the two differ. It can find a mistake that a pipeline's own tests repeat, because the source doesn't depend on the pipeline."
+section = "reconcile-with-the-source"
+example = "reconcile-with-the-full-file"
+
+[[concepts]]
+id = "transaction"
+term = "transaction"
+definition = "A transaction is a group of database statements that take effect all together or not at all. If the work stops partway, the changes already made are undone, so a failure never leaves a table half changed."
+section = "one-transaction-per-file"
+example = "fail-mid-load"
+
+[concepts.relations]
+prerequisite-of = ["retry"]
+
+[[concepts]]
+id = "schema-contract"
+term = "schema contract"
+definition = "A schema contract, in dlt, is a rule for what a data load does when the incoming data doesn't match the table it goes into, as with a new column or a changed type. The load can accept the change, stop, or drop what doesn't fit."
+section = "hand-the-load-to-dlt"
+example = "refuse-a-new-column"
+
+context = "data-pipelines"
+applies_to = ["dlt"]
+[concepts.relations]
+implemented-by = [{ to = "dlt", versions = ">=1.34,<2" }]
+
+[[concepts]]
+id = "schema-change"
+term = "schema change"
+definition = "A schema change is a change to a table's structure and not to its rows: a column added, removed, renamed or given another type. It matters to everything that reads or writes the table, because each was written for the old structure."
+section = "add-a-column-to-an-incremental-model"
+example = "add-a-column"
+
+[concepts.relations]
+close-to = ["https://rollingedition.com/concepts/data-warehousing/migration"]
+
+[[concepts]]
+id = "heating-degree-days"
+term = "heating degree days"
+aliases = ["HDD"]
+definition = "Heating degree days measure how much heating a day's weather calls for: the number of degrees by which the day's mean temperature falls below a base temperature. A day at or above the base counts zero."
+section = "turn-readings-into-a-list"
+example = "degree-days-by-station"
+context = "heating-fuel"
+
+[[concepts]]
+id = "k-factor"
+term = "K-factor"
+context = "heating-fuel"
+definition = "A K-factor, in heating fuel delivery, is the number of degree days over which a building burns one gallon of fuel. A supplier divides degree days by it to estimate the fuel burned, so a higher K-factor means a slower burn."
+section = "turn-readings-into-a-list"
+example = "build-the-refill-list"
+
+[concepts.relations]
+computed-from = ["heating-degree-days"]

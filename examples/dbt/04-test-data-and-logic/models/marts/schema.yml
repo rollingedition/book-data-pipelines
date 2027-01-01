@@ -1,0 +1,36 @@
+version: 2
+models:
+  - name: readings
+    columns:
+      - name: station
+        data_tests: [not_null]
+      - name: day
+        data_tests: [not_null]
+      - name: element
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['TMAX', 'TMIN']}
+  - name: station_days
+    config:
+      contract: {enforced: true}
+    columns:
+      - name: station
+        data_type: varchar
+        data_tests: [not_null]
+      - name: day
+        data_type: date
+        data_tests: [not_null]
+      - name: high_tenths_c
+        data_type: integer
+      - name: low_tenths_c
+        data_type: integer
+      - name: high_f
+        data_type: double
+      - name: low_f
+        data_type: double
+      - name: hdd65
+        data_type: double
+  - name: refill_list
+    columns:
+      - name: tank_id
+        data_tests: [unique, not_null]

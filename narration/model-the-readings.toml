@@ -1,0 +1,48 @@
+# Chapter model-the-readings's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.run-the-models]
+say = "The code builds the four models for 29 November and asserts the grain of the three after staging. It prints each model's rows, and compares the tanks this list calls with the ones the rough list called in chapter 1: {{out:run-the-models:called, this list}} tanks called here, and {{out:run-the-models:called by the rough list only}} that the rough list called and this one doesn't."
+
+[examples.draw-the-dependency-graph]
+say = "The code parses the project, which loads no data, then reads dbt's manifest and draws each source table and model as a box, with an arrow from each box to the box that reads it. It prints the number of boxes, {{out:draw-the-dependency-graph:nodes}}, and of arrows, {{out:draw-the-dependency-graph:arrows}}."
+
+[examples.degree-days-by-station]
+say = "The code works out station USC00170409's degree days for 1 to 7 October twice: once by hand from the change files, keeping the last change row for each day and element, and once from the station-days table. It asserts that the two agree on every day, and prints their total: {{out:degree-days-by-station:degree days, 1 to 7 October, by hand}}."
+
+[examples.keep-every-tank]
+say = "The code joins the tanks to the station-days with an inner join, and counts the tanks it keeps against the tanks on the books and on the list. It prints the two tanks the inner join drops, and the days and gallons of tank T065, whose days all lack a reading. Then it takes T240, the tank nearest the call point that isn't called: {{out:keep-every-tank:T240, days without a reading}} of its {{out:keep-every-tank:T240, days counted}} days have no reading, and it burns {{out:keep-every-tank:T240, gallons burned}} gallons."
+
+[examples.same-step-in-polars]
+say = "The code works out each station-day's degree days again, in Polars, with the same formula, and compares the two engines' results row by row. It prints what each engine gives for a NULL input, the count of disagreements, which is zero, the station-days that lack a high or a low, {{out:same-step-in-polars:station-days missing a high or a low}}, and how many of those NOAA sent the other value for with a flag, {{out:same-step-in-polars:of those, NOAA sent the other value with a flag}}."
+
+[examples.follow-one-day]
+say = "The code follows one day of tank T179's station, 4 October, through the models. Its {{out:follow-one-day:change rows, high and low}} change rows become {{out:follow-one-day:readings}} readings and {{out:follow-one-day:station-days}} station-day, where the rough list had {{out:follow-one-day:station-day rows in the rough list's table}} rows for the day. The tank's gallons fall from {{out:follow-one-day:T179's gallons on the rough list}} to {{out:follow-one-day:T179's gallons on this list}}."
+
+[[blocks]]
+section = "state-each-grain"
+starts = "row_number() over (partition by station, day, element"
+say = "The code numbers each reading's change rows from the newest to the oldest, by file end date and then by place in the file. The model keeps the row numbered one."
+
+[[blocks]]
+section = "convert-units-in-one-place"
+starts = "high_tenths_c / 10.0 * 9 / 5 + 32 as high_f,"
+say = "Three expressions. The first two convert the high and the low from tenths of a degree Celsius to degrees Fahrenheit: divide by ten, multiply by nine, divide by five, and add 32. The third takes 65 minus their mean, and keeps the larger of that and zero."
+
+[terms]
+"hdd65" = "H D D sixty-five"
+"due_on" = "due on"
+"1.9" = "one point nine"
+"days_without_reading" = "days without reading"
+"USC00170409" = "U S C zero zero one seven zero four zero nine"
+"is_deleted" = "is deleted"
+"max_horizontal" = "max horizontal"
+
+[words]
+"T065" = "T zero six five"
+"T066" = "T zero six six"
+"T082" = "T zero eight two"
+"T179" = "T one seven nine"
+"T240" = "T two four zero"

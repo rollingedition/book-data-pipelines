@@ -1,0 +1,8 @@
+data_pipelines:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      schema: main
+      path: "{{ env_var('PIPELINE_DB') }}"
+      threads: "{{ env_var('PIPELINE_THREADS', '4') | int }}"

@@ -1,0 +1,57 @@
+# Chapter build-the-refill-pipeline's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.read-a-change-file]
+say = "The code takes the change file that ends on 3 October, counts its rows by kind, and prints its first three lines as they are written: {{out:read-a-change-file:insert rows}} inserts, {{out:read-a-change-file:update rows}} updates and {{out:read-a-change-file:delete rows}} deletes."
+
+[examples.build-the-refill-list]
+say = "The code loads the change files that end by 29 November, counts the update and delete rows it loads, builds the rough project with dbt, and prints how many tanks are on the books and on the list, how many are called, which tanks have the most gallons, and the station-day rows of T179. {{out:build-the-refill-list:tanks called}} of {{out:build-the-refill-list:tanks on the list}} tanks are called, and the list gives T179 {{out:build-the-refill-list:T179, gallons burned}} gallons."
+
+[examples.run-it-twice]
+say = "The code runs the same build twice on one warehouse and prints, for each run, the insert rows loaded, the tanks called and T179's figures. The second run loads {{out:run-it-twice:run 2, insert rows in raw.reading_changes}} insert rows, where the first loaded {{out:run-it-twice:run 1, insert rows in raw.reading_changes}}."
+
+[examples.compare-with-noaa]
+say = "The code compares the rough load with NOAA's full file for 1 October to 29 November, reading by reading, and then compares the tanks that each list calls. {{out:compare-with-noaa:called by both}} tanks are called by both lists, {{out:compare-with-noaa:called by the rough list only}} by the rough list alone, and {{out:compare-with-noaa:called from NOAA's full file only}} by the list built from NOAA's full file alone."
+
+[[blocks]]
+section = "load-the-new-readings"
+starts = "insert into raw.reading_changes"
+say = "The load statement copies each change file's rows into the table of changes, with the file's end date beside them. It reads every value as text, and converts only the value and the dates."
+
+[[blocks]]
+section = "turn-readings-into-a-list"
+starts = "sum(greatest(0, 65"
+say = "The arithmetic gives each day its degree days: 65 minus the day's mean temperature in Fahrenheit, and never less than zero. It adds a tank's days from its fill date and divides the total by the tank's K-factor, which gives gallons burned."
+
+[[blocks]]
+section = "turn-readings-into-a-list"
+starts = "on a.station = b.station"
+say = "The join pairs each day's high with its low by station and day, and nothing else. A day that holds two highs and two lows therefore makes four pairs."
+
+[[tables]]
+section = "name-each-fault"
+starts = "| What you saw or can't yet tell"
+say = "A table of the rough list's faults, with a row for each chapter that fixes some. For each, it says whether this chapter's output shows the fault or the chapter can't yet tell, and which chapter fixes it."
+
+[terms]
+"dbt-oss" = "D B T O S S"
+"NOAA" = "N O A A"
+"FuelMor" = "Fuel Mor"
+"*" = "times"
+"superghcnd_diff_20261002_to_20261003.csv" = "superghcnd diff, 2 October to 3 October, C S V"
+"NCEI" = "N C E I"
+"NWS" = "N W S"
+"EIA" = "E I A"
+"GHCN-Daily" = "G H C N Daily"
+"°C" = "degrees Celsius"
+"°F" = "degrees Fahrenheit"
+"USC00170409" = "U S C zero zero one seven zero four zero nine"
+"USC00272174" = "U S C zero zero two seven two one seven four"
+"T065" = "T zero six five"
+"T066" = "T zero six six"
+"T179" = "T one seven nine"
+"`20.0`" = "twenty point zero"
+
+[words]

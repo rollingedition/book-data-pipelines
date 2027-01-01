@@ -1,0 +1,64 @@
+# Chapter test-data-and-logic's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"USC00276550" = "U S C zero zero two seven six five five zero"
+"GREATEST" = "greatest"
+"PostgreSQL" = "Postgres S Q L"
+"BigQuery" = "Big Query"
+"Snowflake" = "Snow flake"
+"YAML" = "Y A M L"
+"station_days" = "station days"
+"high_f" = "high F"
+"float8" = "float eight"
+"hdd65" = "H D D sixty-five"
+
+[words]
+
+[examples.tests-that-pass-on-wrong-data]
+say = "The code builds the night of 29 November with the formula from chapter 3, runs {{out:tests-that-pass-on-wrong-data:tests that ran}} tests on keys and columns, and all of them pass. Then it counts the station-days that have zero degree days and a value missing, {{out:tests-that-pass-on-wrong-data:station-days given 0 with a value missing}} of them, and prints the first. It prints what DuckDB gives for the greatest of zero and a NULL, and last the new test on the same tables, which fails."
+
+[examples.unit-test-the-formula]
+say = "The code runs the two unit tests of the station-day model, first on the chapter 3 formula and then on the chapter 4 one. It prints each test's result on each formula. The test that expects a NULL reports an error on the old formula and passes on the new one."
+
+[examples.test-the-grain]
+say = "The code builds the station-day table twice, once with a planted join to a table of seasons in which 1 October belongs to two, and once without it, and runs the test on the station and day together on each. With the join, {{out:test-the-grain:planted join, keys that appear more than once}} keys repeat and the test fails. Without it, none does."
+
+[examples.enforce-a-contract]
+say = "The code first builds the station-day table with its high as text. The contract stops it, and the refill list is skipped. Then it builds the chapter 3 formula twice, with the missing-value test at each severity. At error the refill list is skipped, and at warn it is built. Both times the {{out:enforce-a-contract:severity error, wrong rows left in station_days}} wrong rows are in the station-day table."
+
+[examples.days-without-a-reading]
+say = "The code builds the night of 29 November and counts the tank-days without a reading, {{out:days-without-a-reading:tank-days without a reading}} of {{out:days-without-a-reading:tank-days counted}}. It then works out the calls by hand, once with the gaps left empty and once with each filled by its station's average, and names the {{out:days-without-a-reading:called only because of the average}} tanks that only the second calls."
+
+[[blocks]]
+section = "find-the-null-that-became-zero"
+starts = "case when high_f is not null"
+say = "The guard puts NULL in the degree days unless both the high and the low are there, so the NULL no longer depends on what greatest does with one."
+
+[[blocks]]
+section = "find-the-null-that-became-zero"
+starts = "-- Rows that break the rule"
+say = "The singular test returns every station-day whose degree days are NULL although both values are there, or are a number although one is missing, or are below zero. It fails when any row comes back."
+
+[[blocks]]
+section = "test-the-formula-with-chosen-inputs"
+starts = "unit_tests:"
+say = "The unit test gives station_days one reading with a high and no low, and expects the degree days to be NULL."
+
+[[blocks]]
+section = "turn-a-grain-into-a-test"
+starts = "with seasons as ("
+say = "The planted join builds a table of two seasons. The first ends on 1 October and the second starts on it, and the join keeps each day that falls between a season's start and its end, both included."
+
+[[blocks]]
+section = "turn-a-grain-into-a-test"
+starts = "-- The composite key (station, day)"
+say = "The singular test groups the station-days by station and day together, and returns each pair that appears more than once, with how many copies it has."
+
+[[blocks]]
+section = "contracts-and-severity"
+starts = "  - name: station_days"
+say = "The contract, in the model's YAML, turns on enforcement for station_days and names each column with the type it must have. A column whose type differs stops the build."
+

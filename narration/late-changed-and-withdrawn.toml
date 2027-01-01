@@ -1,0 +1,47 @@
+# Chapter late-changed-and-withdrawn's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"coalesce(c.is_deleted, true)" = "the change row's deleted flag, or true when there is no row,"
+"USC00435982" = "U S C zero zero four three five nine eight two"
+"USC00170409" = "U S C zero zero one seven zero four zero nine"
+"T129" = "T one two nine"
+"T060" = "T zero six zero"
+"T071" = "T zero seven one"
+"T127" = "T one two seven"
+"T190" = "T one nine zero"
+"T195" = "T one nine five"
+"T240" = "T two four zero"
+"9.1%" = "nine point one percent"
+
+[words]
+
+[examples.how-late-are-readings]
+say = "The code loads every change file in order, finds the first file that inserts each reading, and subtracts the reading's day from that file's end date. The median reading arrived {{out:how-late-are-readings:median days late}} days late, and {{out:how-late-are-readings:readings more than 7 days late}} readings arrived more than seven days late. The figure shows the same counts day by day."
+
+[examples.what-updates-change]
+say = "The code sorts each update by the row before it for the same reading, and counts the updates by what they change. Of {{out:what-updates-change:update rows}} update rows, {{out:what-updates-change:after an insert, value changed}} change a value after an insert, and {{out:what-updates-change:after an insert, only a flag changed}} change only a flag."
+
+[examples.deleted-then-sent-again]
+say = "The code follows each delete row to the reading's next row. Of {{out:deleted-then-sent-again:delete rows}} delete rows, {{out:deleted-then-sent-again:sent again by the next row}} are followed by the same reading sent again. The trace follows one reading that is withdrawn twice and sent back twice, with the same value each time."
+
+[examples.reconcile-with-the-full-file]
+say = "The code builds the table over the season and compares its live rows with NOAA's full file, key by key, on the value and the quality flag. Nothing is missing, {{out:reconcile-with-the-full-file:extra}} readings are extra, and nothing is different. Both extra readings are for 13 December at one station, and each has a single row, an insert in the file ending 14 December."
+
+[examples.replace-a-superseded-file]
+say = "The code builds the table on 14 December, 19 December and 30 December. Between the first two builds the deleted readings go from {{out:replace-a-superseded-file:deleted readings, built on 14 December}} to {{out:replace-a-superseded-file:deleted readings, built on 19 December}}. NOAA's own delete rows account for {{out:replace-a-superseded-file:withdrawn by NOAA's delete rows}} of the added ones, and the other {{out:replace-a-superseded-file:held only by the superseded file}} were held only by the superseded file. The last table's live readings match NOAA's full file."
+
+[examples.refills-that-moved]
+say = "The code builds the refill list for the night of 29 November twice, for {{out:refills-that-moved:tanks on the books, 29 November}} tanks. From the readings that had arrived by the night, {{out:refills-that-moved:called as built, 29 November}} are called. From the final readings, {{out:refills-that-moved:called from the final readings, 29 November}} are. It then prints which calls moved, and what the station's average would have called on the same night."
+
+[[blocks]]
+section = "retire-a-superseded-file"
+starts = "touched as ("
+say = "The query selects the keys to rebuild. A key is touched when one of its rows comes from a file that isn't yet recorded with the status it has now, so a file that is new and a file whose status changed both count."
+
+[[tables]]
+section = "see-which-refills-moved"
+starts = "| Tanks | List built that night"
+say = "A table that sets the list built that night beside the list with the station's average in the gaps. The list built that night calls {{out:refills-that-moved:called only as built}} tanks that the final readings don't, and leaves out {{out:refills-that-moved:called only from the final readings}} that they do. The average calls {{out:refills-that-moved:added by the average, not called from the final readings}} that the final readings don't, and leaves out {{out:refills-that-moved:called from the final readings, missed by the average}} that they do."

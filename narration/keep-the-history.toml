@@ -1,0 +1,39 @@
+# Chapter keep-the-history's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"the list as of nov 29" = "the list as of the twenty-ninth of November"
+"T203" = "T two oh three"
+"T232" = "T two three two"
+"T134" = "T one three four"
+"T076" = "T zero seven six"
+"T108" = "T one oh eight"
+"T214" = "T two one four"
+"updated_at" = "updated at"
+"ASOF" = "as of"
+
+[words]
+
+[[blocks]]
+section = "snapshot-the-dealers-tanks"
+starts = "snapshots:"
+say = "The snapshot's configuration is one short file. It names the source table, the key that identifies a tank, the timestamp strategy, and the column that dates each change, which is the dealer's own updated on column."
+
+[examples.snapshot-the-tanks]
+say = "The code runs the season's builds up to 29 November, each with the dealer's export as it stood that night, and then prints the snapshot's versions of two tanks. The first build ran on {{out:snapshot-the-tanks:the snapshot's first build}}. T203's first version starts on {{out:snapshot-the-tanks:T203, first version valid from}}, and its K-factor changes to {{out:snapshot-the-tanks:T203, K-factor, second version}} on the day the first version closes. T134's first version closes on {{out:snapshot-the-tanks:T134, first version valid to}}, the day it was removed."
+
+[examples.k-factor-in-force]
+say = "The code builds the refill list for 29 November twice, from the same files. The first build uses today's K-factor for every day, as chapter 6 did. The second uses the K-factor in force on each day, from the snapshot. With today's K, {{out:k-factor-in-force:called with today's K, 29 November}} tanks are called, and with the K-factor in force, {{out:k-factor-in-force:called with the K in force, 29 November}}. By the night, T203 has burned {{out:k-factor-in-force:T203, gallons by the night, today's K}} gallons with today's K and {{out:k-factor-in-force:T203, gallons by the night, K in force}} with the K in force. The figure draws T203's burn day by day in both ways, with the line at 175 gallons."
+
+[examples.the-list-as-of-nov-29]
+say = "The code keeps the season's history to 29 November and rebuilds that night in a fresh database. The rebuilt list calls {{out:the-list-as-of-nov-29:called, 29 November, rebuilt from the history}} tanks, with T203 at {{out:the-list-as-of-nov-29:T203, gallons burned, 29 November}} gallons and not called. It then rebuilds 15 November and runs the snapshot step on an export from 30 December, which takes the list from {{out:the-list-as-of-nov-29:tanks on the list, 15 November, snapshot step left out}} tanks to {{out:the-list-as-of-nov-29:tanks on the list, 15 November, snapshot step run on a later export}}. With no history, 29 November calls {{out:the-list-as-of-nov-29:called, 29 November, with no history}} tanks. Last, with every later reading in, T203 is due on {{out:the-list-as-of-nov-29:T203, due day from the final readings, K in force}}."
+
+[examples.changes-between-snapshots]
+say = "The code sets the dealer's log for T076 beside its snapshot. The log has the K-factor typed as {{out:changes-between-snapshots:T076, log entry 1, 2026-11-20, K-factor}} and corrected to {{out:changes-between-snapshots:T076, log entry 2, 2026-11-20, K-factor}} the same day. The snapshot holds two versions and never holds the typed value. Then the code runs a full refresh, which changes nothing, drops the table, and builds again. The versions fall from {{out:changes-between-snapshots:versions held, before the table was dropped}} to {{out:changes-between-snapshots:versions held, after the table was dropped and built again}}, and {{out:changes-between-snapshots:first versions that start after the fill day, after}} tanks have a first version that starts after the day they were filled."
+
+[[tables]]
+section = "what-goes-wrong-with-history"
+starts = "| What happens | What the build does |"
+say = "The table lists the ways a history goes wrong, what the build does when each happens, and what finds it. Each one ends in a build that finishes without an error."

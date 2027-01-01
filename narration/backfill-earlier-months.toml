@@ -1,0 +1,37 @@
+# Chapter backfill-earlier-months's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"finished_batches" = "finished batches"
+"station_days" = "station days"
+"readings" = "readings"
+"hdd65" = "H D D sixty-five"
+
+[words]
+
+[[blocks]]
+section = "one-code-path-for-both"
+starts = "touched as ("
+say = "The query collects the keys to rebuild. It takes the keys of new change files and those of the full file in the range. When a range is given, it adds every key in those days from the change rows and, on an incremental build, from the readings table itself."
+
+[[tables]]
+section = "prove-other-months-held"
+starts = "| Comparison | Rules out | Can't rule out"
+say = "The table sets two comparisons side by side. Digests of a table, before and after a run, rule out a change to any column, but can't rule out a value that was already wrong. The counts of missing, extra and different readings, against NOAA's full file, rule out any disagreement with the file, but not a reading that the file also has wrong."
+
+[examples.add-july-to-september]
+say = "The code builds the pipeline as it stood on 30 December, then runs one nightly build with a range over July to September. That adds {{out:add-july-to-september:station-days added}} station-days, and the digests of October to December and of the refill list are the same before and after. It then counts stations. Of the {{out:add-july-to-september:stations with a high and a low on all 92 days}} with a complete summer, {{out:add-july-to-september:of those, complete in October and November too}} were complete in October and November too."
+
+[examples.rebuild-november]
+say = "The code damages November in three ways: it shifts one station's values, marks a withdrawn reading live again, and adds a reading that no source holds. Against NOAA's full file, {{out:rebuild-november:different, before the rebuild}} readings then differ and {{out:rebuild-november:extra, before the rebuild}} are extra. After a rebuild of November alone, nothing is missing, extra or different, and the days outside November never changed."
+
+[examples.check-the-backfill]
+say = "The code backfills July to September and compares every live reading with NOAA's full file, month by month. Every month matches. The summer's readings all came from that file, and those of October to December all came from change rows. Last, it deletes one July reading from the table alone. A plain night leaves it out, and a backfill of its day brings it back."
+
+[examples.resume-a-backfill]
+say = "The code cuts July to September into {{out:resume-a-backfill:batches in the backfill}} weekly batches and plants a wrong value in the sixth, so a data test fails and the run stops. The readings then hold {{out:resume-a-backfill:days of July to September in the readings}} days of the summer, and the record of finished batches covers {{out:resume-a-backfill:days in the finished batches}}. With the source put right, the retry runs {{out:resume-a-backfill:batches run on the retry}} batches, and the tables equal those of one run over the 92 days."
+
+[examples.refresh-after-a-backfill]
+say = "The code backfills the summer in three batches, then runs a full refresh with no range. It succeeds, and the readings fall from {{out:refresh-after-a-backfill:readings after the backfill}} to {{out:refresh-after-a-backfill:readings after a full refresh without the range}}, while the record still lists the {{out:refresh-after-a-backfill:batches the record still lists}} batches. A full refresh that takes its range from the record gives every table back."

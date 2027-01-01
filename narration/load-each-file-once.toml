@@ -1,0 +1,31 @@
+# Chapter load-each-file-once's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[examples.load-twice]
+say = "The code loads the change files up to 29 November twice by appending, then twice by replacing, and prints the insert rows and all rows after each run. Appending gives {{out:load-twice:append, run 1, insert rows in raw.reading_changes}} insert rows after the first run and {{out:load-twice:append, run 2, insert rows in raw.reading_changes}} after the second. Replacing gives {{out:load-twice:replace, run 2, insert rows in raw.reading_changes}} after either run."
+
+[examples.fail-mid-load]
+say = "The code loads one change file a row at a time, where row 60 holds a value that is not a number, first with no transaction and then inside one. With no transaction, {{out:fail-mid-load:no transaction, rows of the file left in the table}} rows of the file stay in the table. Inside a transaction none stay, and the good copy of the file then loads {{out:fail-mid-load:good file, rows loaded}} rows."
+
+[examples.skip-what-is-loaded]
+say = "The code loads the season's change files through a manifest of hashes, twice, then once more after one file is edited. The first pass loads {{out:skip-what-is-loaded:first pass, files loaded}} files. The second loads {{out:skip-what-is-loaded:second pass, files loaded}} files and skips {{out:skip-what-is-loaded:second pass, files skipped}}. The third loads only the edited file, and its manifest row holds {{out:skip-what-is-loaded:changed file, rows in the manifest}} rows."
+
+[examples.check-the-chain]
+say = "The code reads the dates of the season's change files and prints the files that span more than one day, the breaks and overlaps in the chain, the days no file ends on, and the empty files. The season has {{out:check-the-chain:breaks in the chain}} breaks and {{out:check-the-chain:empty files}} empty files. It then leaves out two files in turn, and prints the break each one leaves: the file ending 25 November leaves a break from 17 to 25 November. Last, it leaves out each file in turn and counts the losses that leave a break: {{out:check-the-chain:files whose loss leaves a break}} of them do."
+
+[examples.load-with-dlt]
+say = "The code loads the change files into one dlt table, merged on station, day and element, and prints the rows in the table after each file. The first file has no rows, so dlt writes no table for it. After the file ending 3 October the table holds {{out:load-with-dlt:after file ending 2026-10-03, rows in table}} rows, and after the file ending 5 October it holds {{out:load-with-dlt:after file ending 2026-10-05, rows in table}}. Then the code loads the oldest of the three files again. The count stays at {{out:load-with-dlt:rerun of file ending 2026-10-03, rows in table}} rows, but {{out:load-with-dlt:rerun, readings put back to an older value}} readings go back to older values, which the code shows by comparing the contents."
+
+[examples.refuse-a-new-column]
+say = "The code loads a scratch copy of a change file with a new column, a unit column, into a dlt table twice: first under the evolve contract, which adds the column, and then under freeze, which stops the load at the normalize step and leaves its package pending. The evolve table holds {{out:refuse-a-new-column:evolve, rows}} rows. The freeze table keeps its {{out:refuse-a-new-column:freeze, rows}} rows and gets no new column. The code then aborts the pending package and loads the copy under evolve, and the table holds {{out:refuse-a-new-column:freeze, then accepted, rows}} rows with the column."
+
+[terms]
+"**Working rule:**" = "Working rule."
+"ACID" = "A C I D"
+"SHA-256" = "S H A two fifty six"
+"ConversionException" = "conversion exception"
+"PipelineStepFailed" = "pipeline step failed"
+"USC00173295" = "U S C zero zero one seven three two nine five"
+"NOAA" = "N O A A"

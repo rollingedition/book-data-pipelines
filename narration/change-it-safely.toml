@@ -1,0 +1,44 @@
+# Chapter change-it-safely's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"--use-v2-parser" = "the option use v two parser"
+"state:modified+" = "state modified plus"
+"state:modified" = "state modified"
+"T211" = "T two eleven"
+"T216" = "T two sixteen"
+"2.0.0" = "two point zero point zero"
+"v2.0.0+" = "version two point zero point zero, plus"
+"ATTACH" = "attach"
+"STORAGE_VERSION" = "storage version"
+
+[words]
+
+[examples.what-a-change-touches]
+say = "The code makes a manifest file from the project as it ships, applies five edits one at a time, and lists what dbt selects for each. A comment and a meta entry each select {{out:what-a-change-touches:selected by a comment in the model}} nodes. A tag and a new value for the list day select none. The keep-flagged edit selects {{out:what-a-change-touches:selected by the keep-flagged edit}}, which are the station days, the refill list and the tests on both."
+
+[examples.compare-before-you-ship]
+say = "The code builds the season as the pipeline ships, then builds 30 December again on a copy of the warehouse with the keep-flagged edit. It prints how many station-days gain degree days, {{out:compare-before-you-ship:station-days that gain degree days}}, and each tank whose due day moves, {{out:compare-before-you-ship:tanks whose due day moves}} in all. The shipped list calls {{out:compare-before-you-ship:tanks called, shipped}} tanks, the edited one {{out:compare-before-you-ship:tanks called, edited}}, and a fresh database with no edit {{out:compare-before-you-ship:tanks called, fresh database, no edit}}."
+
+[examples.add-a-column]
+say = "The code adds the new column to the readings and builds one more night. Of {{out:add-a-column:readings}} rows, {{out:add-a-column:rows left empty by the incremental build}} are left empty. After a full refresh, {{out:add-a-column:rows left empty by a full refresh}} are empty, and the column holds {{out:add-a-column:different dates after a full refresh}} different dates."
+
+[examples.which-duckdb-runs-dbt]
+say = "The code asks for DuckDB's version from Python and from inside dbt, and both answer {{out:which-duckdb-runs-dbt:DuckDB inside dbt}}. It then prints the storage version of the warehouse file, which is the 2.0.0 format."
+
+[[blocks]]
+section = "list-what-an-edit-reaches"
+starts = "-- as the pipeline ships"
+say = "As the pipeline ships, the model keeps a value only when it has no quality flag, and otherwise leaves it null. With the edit, it keeps every value."
+
+[[blocks]]
+section = "add-a-column-to-an-incremental-model"
+starts = "select station, day, element, max(file_end) as last_file_end"
+say = "For each station, day and element, the query takes the latest end date among the change files that have a row for it."
+
+[[tables]]
+section = "what-goes-wrong-with-changes"
+starts = "| The change | What happens"
+say = "The table lists seven changes, what happens after each, and what finds it. Four show too little: a variable that selects nothing, an incremental edit that shows no change, old rows left empty, and an older driver that can still read the file. The others are a shared macro, two builds with different files or history, and a driver too old to open the file."

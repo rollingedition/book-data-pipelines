@@ -1,0 +1,60 @@
+# Chapter build-only-what-changed's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"looks due later is called later" = "looks due later, is called later"
+"is_incremental()" = "called is-incremental"
+"MERGE INTO" = "merge into"
+"USC00170409" = "U S C zero zero one seven zero four zero nine"
+
+[words]
+
+[[blocks]]
+section = "lose-a-late-file"
+starts = "{% if is_incremental() %}"
+say = "The shortcut's filter reads only the change rows of files that end after the newest file the table was built from. A file that arrives later with an older end date is skipped."
+
+[[blocks]]
+section = "lose-a-late-file"
+starts = "with last_change as ("
+say = "The query takes the last change row of every reading from the staging table, joins it to the readings table so that keys on either side are kept, and returns each reading whose value, quality flag or deletion status differs, or that only one side has."
+
+[[blocks]]
+section = "rebuild-the-touched-keys"
+starts = "touched as ("
+say = "The first step finds the keys that have a change row in a file the table wasn't built from."
+
+[[blocks]]
+section = "rebuild-the-touched-keys"
+starts = "ranked as ("
+say = "The second step takes every change row of those keys and numbers them from the last in load order, so that the first number marks the row that becomes the reading."
+
+[[tables]]
+section = "duplicate-keys-in-the-source"
+starts = "| Rows for the key"
+say = "A table of the rows that one key ends with after each strategy. A new key with two rows in the batch ends with {{out:duplicate-keys-in-a-merge:new key, two rows in the batch, merge}} under both. A key with one row in the table and two in the batch ends with {{out:duplicate-keys-in-a-merge:one row in the table, two in the batch, merge}} under merge and {{out:duplicate-keys-in-a-merge:one row in the table, two in the batch, delete+insert}} under delete+insert. A key with two rows in the table and one in the batch ends with {{out:duplicate-keys-in-a-merge:two rows in the table, one in the batch, merge}} under merge and {{out:duplicate-keys-in-a-merge:two rows in the table, one in the batch, delete+insert}} under delete+insert."
+
+[[tables]]
+section = "what-goes-wrong-in-production"
+starts = "| What happens"
+say = "A table of five failures, what the build does in each, and what finds it. The change-row test finds a skipped late file, an ignored edit, a wrong single row, and a late file built for its own night. A uniqueness test finds repeated keys. When the rule itself is wrong, only a comparison with NOAA's file can show it."
+
+[examples.skip-a-late-file]
+say = "The code holds back the file that ends 29 November until after the build of 1 December, and builds the same three nights with the shortcut and with the touched-keys model. Compared with one build over every file, the shortcut's table lacks {{out:skip-a-late-file:shortcut, missing}} readings and has {{out:skip-a-late-file:shortcut, different}} in another state, and all its tests pass. A test against the change rows returns {{out:skip-a-late-file:rows returned by a test against the change rows}} rows. The touched-keys model's table has no difference."
+
+[examples.edit-a-loaded-file]
+say = "The code edits a file that the table was already built from, raising one reading's value and dropping another reading's row, and loads it again. After the next build the first reading still has the old value, {{out:edit-a-loaded-file:next build, raised reading}}, and the dropped one is still there. With the file marked as not built, the new value, {{out:edit-a-loaded-file:file marked as not built, raised reading}}, comes in and the dropped reading stays. After a full refresh the dropped reading is gone too."
+
+[examples.merge-against-delete-insert]
+say = "The code loads the change files in order and builds the season twice, once with delete+insert and once with merge. Each readings table has {{out:merge-against-delete-insert:rows, delete+insert}} rows, one for each key, and the digests are equal."
+
+[examples.duplicate-keys-in-a-merge]
+say = "The code builds the season with a merge that keeps every change row of a touched key. No build fails. {{out:duplicate-keys-in-a-merge:keys with two or more rows}} keys end with two or more rows, and {{out:duplicate-keys-in-a-merge:keys with one row, and the wrong one}} have one row that is the wrong one. Then it writes small batches into a small table with each strategy and prints the rows that one key ends with."
+
+[examples.incremental-equals-full]
+say = "The code builds the season night by night, then once from every file, and compares the readings, the station-days and the refill list by digest. All three are equal. It also counts the keys in the files new to each night, {{out:incremental-equals-full:keys in the files new to each night, summed}} in all, against {{out:incremental-equals-full:keys in all the files up to each night, summed}} for a full rebuild on the same nights."
+
+[examples.rebuild-touched-keys]
+say = "The code loads the change files in a shuffled order, with a build after every fifth, and compares the readings with one build over the same files. The digests are equal. Then it builds one late file for its own night, and {{out:rebuild-touched-keys:built for the file's own night, different}} readings go back to an older state, until a build for the newest night puts them right."

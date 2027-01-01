@@ -1,0 +1,71 @@
+# Chapter run-on-a-schedule's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+"1.13.35" = "one point thirteen point thirty-five"
+"DAG" = "D A G"
+"DAGSTER_HOME" = "dagster home"
+"INT32" = "int thirty-two"
+"RRule" = "R rule"
+"dagster-dbt" = "dagster D B T"
+
+[words]
+
+[examples.partitions-loaded-and-missing]
+say = "The run gives each change file a partition, loads all but two, and lists the two as missing: {{out:partitions-loaded-and-missing:missing before the fills}}. It then fills both. Each fill builds for the newest night in the warehouse, {{out:partitions-loaded-and-missing:night that both fills built for}}, and the tables end equal to those of one build made without Dagster."
+
+[examples.what-runs-tonight]
+say = "The schedule's tick on 15 December requests one run, for the file ending 14 December. Its build fails on purpose, and its partition still counts as loaded. The next four mornings skip, and the refill list stays at the file ending {{out:what-runs-tonight:newest file in the list after the failure}}. When the dbt assets run alone, it moves on to {{out:what-runs-tonight:newest file in the list after the dbt assets ran alone}}."
+
+[examples.retry-a-failed-load]
+say = "Two loads fail. The first fails twice at its commit and loads on the third try, and every try begins with none of the file's rows in the table. The second file has a word where a number belongs. It fails all {{out:retry-a-failed-load:2026-10-04 tries}} times and leaves no rows, and the next tick requests it again."
+
+[examples.dbt-inside-dagster]
+say = "The code counts what the dbt project holds, and then what Dagster made of it: {{out:dbt-inside-dagster:dbt assets}} assets and {{out:dbt-inside-dagster:asset checks}} checks. One run of the job then loads the newest file and builds, with the load first and every check passed."
+
+[[blocks]]
+section = "a-partition-per-change-file"
+starts = "CHANGE_FILES = dg.DynamicPartitionsDefinition"
+say = "The partitions are dynamic, so the pipeline adds a key when a file appears. The load asset runs for one key, loads only that file, and closes its connection."
+
+[[blocks]]
+section = "decide-what-to-run"
+starts = "def night_tick(context):"
+say = "The function takes the time of the tick from its argument and lists the files that end before that day and aren't loaded. With none waiting, it returns a skip and the reason. Otherwise it adds their partitions and returns one run request for each."
+
+[[blocks]]
+section = "one-run-at-a-time"
+starts = "concurrency:"
+say = "The setting limits Dagster to one run at a time."
+
+[[blocks]]
+section = "loaded-but-not-built"
+starts = "build_only = dg.define_asset_job"
+say = "A second job, called build newest night, selects the dbt assets and leaves out the load."
+
+[[blocks]]
+section = "retry-a-load-that-failed"
+starts = "RETRY = dg.RetryPolicy(max_retries=2"
+say = "The policy gives the load two more tries after the first, with no wait between them."
+
+[[tables]]
+section = "run-dbt-as-assets-and-checks"
+starts = "| In the dbt project | In Dagster |"
+say = "The models and the dbt snapshot become assets, each data test becomes a check, and the unit tests run in the build without being reported."
+
+[[blocks]]
+section = "run-dbt-as-assets-and-checks"
+starts = "class Translator(DagsterDbtTranslator):"
+say = "The translator gives dbt's source table of change rows the name of the load's asset, so every dbt model that reads it waits for the load."
+
+[[blocks]]
+section = "run-dbt-as-assets-and-checks"
+starts = "@dbt_assets(manifest=dbt_project.manifest_path"
+say = "The dbt assets read the newest loaded night, refresh the dealer's export to it, close the connection, and run the project's build for that night."
+
+[[tables]]
+section = "same-ideas-in-airflow-and-prefect"
+starts = "| Idea | Dagster {{version:dagster}}"
+say = "The table sets six ideas side by side: starting at set times, filling in what was missed, a run for each file, retrying, skipping, and running one at a time. Airflow has a form of all six. Prefect's pages have neither a way to catch up on their schedules page nor a skipped state, and have the other four."

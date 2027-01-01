@@ -1,0 +1,44 @@
+# Chapter recover-and-notice's narration (re-check narration): descriptions of its examples, blocks and tables, as
+# [examples.ID], [[blocks]] and [[tables]], and its own readings. Only this chapter's writer edits this file, so
+# writers working in parallel never append to one shared lexicon. A reading every chapter needs goes into
+# narration/lexicon.toml, which wins over a chapter's.
+
+[terms]
+'{"night": "<night>"}' = "variables, night, the night's date"
+"T005" = "T zero zero five"
+"2.4%" = "two point four percent"
+"4.7%" = "four point seven percent"
+"6.3%" = "six point three percent"
+"run_results.json" = "run results dot jason"
+"station_days+" = "station days plus"
+"readings+" = "readings plus"
+
+[words]
+
+[examples.kill-and-rerun]
+say = "The code builds the night of 29 November and keeps a digest of the slow table. Ten times over, it starts the build again, kills it when the marker file shows that the slow model has been reached, checks the old table, and runs the same command to the end. Each trial prints one line, and the last line counts the trials in which the rerun gave the same digest as the good build: {{out:kill-and-rerun:trials with the rerun's digest equal to the good build's}}."
+
+[examples.retry-what-failed]
+say = "The code builds 2 October and 27 November, and then 29 November with the faulty station-days model. The build stops there, and the list still holds the {{out:retry-what-failed:called on the list built for 27 November}} called tanks of 27 November. Then the right model is put back and retry runs, with the night passed again. It runs station days, the refill list and the tests skipped with them, and the list calls {{out:retry-what-failed:called on the list after retry}} tanks, the same list as a clean build's."
+
+[[blocks]]
+section = "rerun-only-what-failed"
+starts = '''date '{{ var("night") }}' as built_for,'''
+say = "One line of S Q L: the night that the build was given, as a date, in a column called built for."
+
+[examples.the-night-readings-vanished]
+say = "The code builds the night before 29 October and then that night, and counts what the night's file changed. Live readings go from {{out:the-night-readings-vanished:live readings before the night}} to {{out:the-night-readings-vanished:live readings after the night}}, with {{out:the-night-readings-vanished:readings that came live}} coming live and {{out:the-night-readings-vanished:readings that went out}} going out. The last two lines follow the withdrawn readings into the next file, which sent {{out:the-night-readings-vanished:sent again by the next file}} of them again."
+
+[examples.share-deleted-each-night]
+say = "The code replays every change file in order and works out the share of the live readings that each one removed. It counts the nights over each limit: {{out:share-deleted-each-night:nights stopped at 3%}} at three percent, {{out:share-deleted-each-night:nights stopped at 5%}} at five, and {{out:share-deleted-each-night:nights stopped at 10%}} at ten. For the four largest nights it prints the share, the number of readings removed, and how many of them the next file brought back. It also draws the figure."
+
+[examples.hold-a-suspicious-file]
+say = "The code runs the guard before each load from 29 October to 1 November. The first file would remove {{out:hold-a-suspicious-file:share that the file of 29 October would remove}} of the live readings, so it's held, and the later nights load and build without it. A second warehouse takes every file. On 1 November the first one lacks {{out:hold-a-suspicious-file:readings missing on 1 November because of the hold}} readings, and neither calls a tank. After the release and one more build, all three tables equal those of one load and one build."
+
+[examples.is-the-source-late]
+say = "The code takes the age of the newest file at 6 a.m. on each morning of the season, and counts the warnings that a limit of two, three and seven days would give: {{out:is-the-source-late:mornings with a warning, limit 2 days}}, {{out:is-the-source-late:mornings with a warning, limit 3 days}} and {{out:is-the-source-late:mornings with a warning, limit 7 days}}. Then it builds the lists of 17 and 25 November, from either side of the longest silence. The calls go from {{out:is-the-source-late:tanks called on the list of 17 November}} to {{out:is-the-source-late:tanks called on the list of 25 November}}, and most of the new ones were due before the silence began."
+
+[[tables]]
+section = "rerun-only-what-failed"
+starts = "| What happened | What to run |"
+say = "The table has six rows, and a list under it gives each command in full. After a killed build, run the same command, whole. After a failed model, mend it and retry before any other D B T command, with the night, the target if there is more than one, and the backfill's range if the build was a full refresh. Name the run's own folder if Dagster started the build. After a failed data test, mend the model, then build it and everything that follows. If the test was on the readings, make that build a full refresh, with the backfill's range if there is one. After an edit to a loaded file, load it again and run a full refresh, with the backfill's range if there is one. After a late file, load it and build for the newest night."

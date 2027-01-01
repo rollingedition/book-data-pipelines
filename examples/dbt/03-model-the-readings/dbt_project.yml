@@ -1,0 +1,12 @@
+name: data_pipelines
+version: "1.0.0"
+config-version: 2
+profile: data_pipelines
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+target-path: "target"
+log-path: "logs"
+models:
+  data_pipelines:
+    +materialized: table

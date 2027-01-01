@@ -1,0 +1,20 @@
+unit_tests:
+  - name: hdd_is_null_when_a_value_is_missing
+    model: station_days
+    given:
+      - input: ref('readings')
+        rows:
+          - {station: S1, day: '2026-10-05', element: TMAX, value_tenths_c: 150, qflag: null, is_deleted: false}
+    expect:
+      rows:
+        - {station: S1, day: '2026-10-05', high_tenths_c: 150, low_tenths_c: null, hdd65: null}
+  - name: hdd_from_both_values
+    model: station_days
+    given:
+      - input: ref('readings')
+        rows:
+          - {station: S1, day: '2026-10-05', element: TMAX, value_tenths_c: 150, qflag: null, is_deleted: false}
+          - {station: S1, day: '2026-10-05', element: TMIN, value_tenths_c: 50, qflag: null, is_deleted: false}
+    expect:
+      rows:
+        - {station: S1, day: '2026-10-05', high_tenths_c: 150, low_tenths_c: 50, hdd65: 15.0}

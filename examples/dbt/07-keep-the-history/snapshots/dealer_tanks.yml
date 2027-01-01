@@ -1,0 +1,7 @@
+snapshots:
+  - name: dealer_tanks_snapshot
+    relation: source('raw', 'dealer_tanks')
+    config:
+      unique_key: tank_id
+      strategy: timestamp
+      updated_at: updated_on
